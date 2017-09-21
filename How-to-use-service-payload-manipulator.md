@@ -1,6 +1,6 @@
 The `service-payload-manipulator` gem provides a way to manupulate responces from web services. It works like a stab.
 
-### Available functions
+### Available methods
 
 This gem can:
 *  Replace values
@@ -33,4 +33,14 @@ Then you need to add this to your `env.rb` file:
   at_exit do
 	$proxy.shutdown
   end
+```
+Let's take a look at how you would use one of these methods in your cucumber scripts:
+
+```ruby
+   Given(/^The customer does NOT exist$/) do
+	$service_payload_manipulator.modify_sevicename({
+		:namespace => 'http://namespace/',
+		:empty => [ 'customers' ]
+	})
+   end
 ```
