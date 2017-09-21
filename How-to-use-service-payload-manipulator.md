@@ -72,6 +72,23 @@ Then you need to add this to your `env.rb` file:
 	$proxy.shutdown
   end
 ```
+
+### Usage
+
+You call a service and have a responce like that:
+
+```xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+<soapenv:Body>
+  <ns2:servicename xmlns:ns2="http://namespace/">
+    <return>
+      <message>Client found</message>
+    </return>
+  </ns2:servicename>
+</soapenv:Body>
+</soapenv:Envelope>
+```
+
 Let's take a look at how you would use one of these methods in your cucumber scripts:
 
 ```ruby
