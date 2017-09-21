@@ -4,10 +4,40 @@ The `service-payload-manipulator` gem provides a way to manupulate responces fro
 
 This gem can:
 *  Replace values
+```ruby
+manipulator.modify_getWSCustomerReputationRiskInfoOutParmsResponse({
+	:namespace => 'http://services/',
+	:values => {
+			:errorCODE => 'changed'
+	}
+})
+```
 *  Empty values
+```ruby
+manipulator.modify_getWSCustomerReputationRiskInfoOutParmsResponse({
+	:namespace => 'http://services/',
+	:remove => [ 'return' ]
+})
+```
 *  Add elements
+```ruby
+manipulator.modify_servicename({
+	:namespace => 'http://services/',
+	:add => [
+		{
+			:node => 'return',
+			:content => '<to_add><content>something</content></to_add>' 
+		}
+	]
+})
+```
 *  Remove elements
-
+```ruby
+manipulator.modify_getWSCustomerReputationRiskInfoOutParmsResponse({
+	:namespace => 'http://services/',
+	:empty => [ 'return' ]
+})
+```
 ### Start
 
 Before you start working with this gem, you need to install `evil-proxy` and set your application to work with it.
