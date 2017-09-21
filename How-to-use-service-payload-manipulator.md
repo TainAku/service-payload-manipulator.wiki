@@ -1,0 +1,36 @@
+The `service-payload-manipulator` gem provides a way to manupulate responces from web services. It works like a stab.
+
+### Available functions
+
+This gem can:
+*  Replace values
+*  Empty values
+*  Add elements
+*  Remove elements
+
+### Start
+
+Before you start working with this gem, you need to install `evil-proxy` and set your application to work with it.
+Then you need to add this to your `env.rb` file:
+
+```ruby
+  require 'evil-proxy'
+  require 'evil-proxy/async'
+  require 'service_payload_manipulator'
+
+  $service_payload_manipulator = ServicePayloadManipulator.new
+  $proxy = EvilProxy::HTTPProxyServer.new Port: 8080
+  $proxy.before_response do |req, res|
+	res.body = $service_payload_manipulator.manipulate_body(res.body)
+	res.content_length = res.body.length
+  end
+  $proxy.start
+
+  Before do
+	$service_payload_manipulator.clear_instructions
+  end
+
+  at_exit do
+	$proxy.shutdown
+  end
+```
